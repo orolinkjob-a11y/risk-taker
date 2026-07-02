@@ -1,0 +1,1196 @@
+
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Takers | Understand the Risks Before the Market Does</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        ticker: {
+                            green: '#00E676',
+                            glow: 'rgba(0, 230, 118, 0.5)',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'radar': 'radar 4s linear infinite',
+                        'marquee': 'marquee 40s linear infinite',
+                        'grid-pan': 'grid-pan 20s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'gradient-xy': {
+                            '0%, 100%': { 'background-size': '400% 400%', 'background-position': '0% 0%' },
+                            '25%': { 'background-position': '100% 0%' },
+                            '50%': { 'background-position': '100% 100%' },
+                            '75%': { 'background-position': '0% 100%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        radar: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'grid-pan': {
+                            '0%': { transform: 'translateX(0) translateY(0)' },
+                            '100%': { transform: 'translateX(-50px) translateY(-50px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture for Premium Feel */
+        .bg-noise {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism utilities with Mouse Glow */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* The glowing mouse follower effect */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: var(--mouse-y, 50%);
+            left: var(--mouse-x, 50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,230,118,0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+        .glass-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 230, 118, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 230, 118, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Background glowing orbs & Mesh */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(at 0% 0%, rgba(2, 6, 23, 1) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.1) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(0, 230, 118, 0.1) 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, rgba(2, 6, 23, 1) 0px, transparent 50%);
+            animation: gradient-xy 15s ease infinite;
+        }
+        
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .orb-1 {
+            top: -10%; left: -10%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0,230,118,0.4) 0%, rgba(2,6,23,0) 70%);
+            animation: blob 8s infinite alternate;
+        }
+        .orb-2 {
+            top: 40%; right: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(14,165,233,0.3) 0%, rgba(2,6,23,0) 70%);
+            animation: blob 10s infinite alternate-reverse;
+        }
+
+        /* Animated Gradient Borders & Backgrounds */
+        .animated-gradient-border {
+            position: relative;
+            background: rgba(15, 23, 42, 0.8);
+            background-clip: padding-box;
+            border: 1px solid transparent;
+            border-radius: 1rem;
+        }
+        .animated-gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #00E676, #0ea5e9, #00E676);
+            background-size: 200% 200%;
+            animation: gradient-x 4s linear infinite;
+            opacity: 0.6;
+            transition: opacity 0.4s ease;
+        }
+        .animated-gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        .gradient-text-animated {
+            background: linear-gradient(90deg, #00E676, #34d399, #0ea5e9, #00E676);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-x 6s ease infinite;
+        }
+
+        /* Modernized Terminal Animations */
+        .chart-path {
+            stroke-dasharray: 2500;
+            stroke-dashoffset: 2500;
+            animation: drawChart 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: 0.5s;
+        }
+        .chart-fill {
+            opacity: 0;
+            animation: fadeInFill 2s ease-out forwards;
+            animation-delay: 2s;
+        }
+        @keyframes drawChart { to { stroke-dashoffset: 0; } }
+        @keyframes fadeInFill { to { opacity: 1; } }
+        
+        .blinking-cursor::after {
+            content: '█';
+            animation: blink 1s step-start infinite;
+            color: #00E676;
+            margin-left: 4px;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        /* Terminal Logs Fade */
+        .log-container {
+            mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
+        }
+
+        /* FAQ Accordion Transitions */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-answer > div { overflow: hidden; }
+        .faq-item.active {
+            border-color: rgba(0, 230, 118, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.05);
+        }
+        .faq-item.active .faq-answer { grid-template-rows: 1fr; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: #00E676; }
+
+        /* Modern Scroll Reveal Utility (Scale + Blur) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            filter: blur(8px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Input specific focus styling */
+        .email-input:focus {
+            box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.5);
+            border-color: #00E676;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        
+        /* Marquee specific */
+        .marquee-container {
+            display: flex;
+            width: 200%;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-ticker-green selection:text-slate-950">
+
+    <div class="bg-noise"></div>
+    <div class="mesh-bg"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md border-b border-white/5"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ticker-green to-emerald-600 flex items-center justify-center shadow-[0_0_15px_rgba(0,230,118,0.4)]">
+                        <i class="ph-bold ph-trend-down text-slate-950 text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight text-white">Risk<span class="text-slate-400">Takers</span></span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#interviews" class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">Interviews</a>
+                    <a href="#intelligence" class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">Intelligence Hub</a>
+                    <a href="#guests" class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">Guests</a>
+                    <a href="#premium" class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">Premium</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">FAQ</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="#intelligence" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-sm font-medium border border-white/10 transition-all duration-200 hover:border-ticker-green/50 flex items-center gap-2">
+                        <i class="ph ph-envelope-simple"></i>
+                        Subscribe
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-300 hover:text-white">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32">
+        <section class="relative max-w-7xl mx-auto px-6 pt-12 pb-24 md:pt-24 md:pb-32 flex flex-col items-center text-center">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ticker-green opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-ticker-green"></span>
+                </span>
+                <span class="text-xs font-medium text-slate-300 tracking-wide uppercase">New Episode: Ed Dowd on AI</span>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mb-6 leading-[1.1] animate-fade-in-up" style="animation-delay: 0.2s;">
+                Understand the <span class="gradient-text-animated">Risks</span> <br class="hidden md:block"> Before the Market Does.
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed animate-fade-in-up" style="animation-delay: 0.3s;">
+                In-depth insights into macroeconomics, crypto, and wealth preservation from the institutional insiders who actually move the markets.
+            </p>
+
+            <!-- Email Capture Form -->
+            <div class="w-full max-w-md relative z-20 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <form id="hero-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="ph ph-envelope text-slate-400"></i>
+                        </div>
+                        <input type="email" required placeholder="Enter your email address" class="email-input w-full pl-11 pr-4 py-3.5 bg-slate-900/80 border border-slate-700 rounded-lg focus:outline-none text-white placeholder-slate-500 transition-all">
+                    </div>
+                    <button type="submit" class="whitespace-nowrap px-6 py-3.5 rounded-lg bg-ticker-green hover:bg-emerald-400 text-slate-950 font-semibold transition-all duration-200 shadow-[0_0_20px_rgba(0,230,118,0.2)] hover:shadow-[0_0_25px_rgba(0,230,118,0.5)] hover:scale-105 active:scale-95">
+                        Get the Briefing
+                    </button>
+                </form>
+                <p class="text-xs text-slate-500 mt-3 flex items-center justify-center gap-1">
+                    <i class="ph-fill ph-lock-key"></i> Join 10,000+ serious market participants. No spam.
+                </p>
+            </div>
+
+            <div class="w-full max-w-6xl mx-auto mt-24 relative animate-fade-in-up" style="animation-delay: 0.6s;">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/20 to-transparent z-20 h-full w-full bottom-0 top-auto pointer-events-none"></div>
+                
+                <!-- Epic Glow effect behind terminal -->
+                <div class="absolute inset-0 bg-ticker-green/15 blur-[100px] rounded-full z-0 animate-pulse-slow"></div>
+                
+                <div class="glass-card rounded-2xl p-[1px] relative z-10 border border-slate-700/50 hover:border-ticker-green/50 transition-colors duration-700 shadow-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-ticker-green/20 to-transparent animate-gradient-x -z-10"></div>
+                    
+                    <div class="bg-[#0b1121]/95 backdrop-blur-3xl rounded-2xl overflow-hidden relative border border-slate-800/50">
+                        
+                        <!-- Terminal Header -->
+                        <div class="flex justify-between items-center px-5 py-3 border-b border-slate-800 bg-slate-900/90 relative z-20">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-slate-700 group-hover:bg-red-500 transition-colors duration-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-slate-700 group-hover:bg-yellow-500 transition-colors duration-500 delay-75"></div>
+                                <div class="w-3 h-3 rounded-full bg-slate-700 group-hover:bg-green-500 transition-colors duration-500 delay-150"></div>
+                            </div>
+                            <div class="text-xs font-mono text-slate-400 flex items-center gap-3 bg-black/40 px-3 py-1 rounded-full border border-white/5">
+                                <i class="ph-fill ph-shield-check text-ticker-green"></i>
+                                RT_SYSTEMIC_RISK_NODE_v3.0 <span class="blinking-cursor"></span>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="text-[10px] font-mono text-ticker-green bg-ticker-green/10 px-2 py-1 rounded border border-ticker-green/20 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-ticker-green animate-pulse"></span> LIVE
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terminal Body -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 relative">
+                            
+                            <!-- Animated Background Grid -->
+                            <div class="absolute inset-0 z-0 opacity-10 overflow-hidden pointer-events-none">
+                                <div class="w-[200%] h-[200%] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] animate-grid-pan"></div>
+                            </div>
+
+                            <!-- Left Panel: Live Data Stream -->
+                            <div class="hidden lg:block col-span-1 border-r border-slate-800/80 p-4 bg-slate-950/40 relative z-10 log-container h-[400px] overflow-hidden">
+                                <div class="text-[10px] text-slate-500 font-mono mb-4 border-b border-slate-800 pb-2">> NETWORK_LOGS</div>
+                                <div id="terminal-logs" class="space-y-2 text-[11px] font-mono flex flex-col-reverse h-full pb-10">
+                                    <!-- Logs generated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Center Panel: Complex Chart -->
+                            <div class="col-span-1 md:col-span-3 lg:col-span-3 p-6 relative z-10 h-[400px] flex flex-col justify-between">
+                                <!-- Top Indicators -->
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="flex gap-4">
+                                        <div class="bg-black/40 backdrop-blur border border-slate-800/80 p-3 rounded-lg shadow-xl">
+                                            <div class="text-slate-500 text-[10px] font-mono mb-1">GLOBAL_LIQUIDITY (M2)</div>
+                                            <div class="text-white text-xl font-display font-bold flex items-center gap-2">
+                                                <i class="ph-bold ph-trend-down text-red-500"></i>
+                                                $<span id="terminal-val-1">94.2</span>T
+                                            </div>
+                                        </div>
+                                        <div class="bg-black/40 backdrop-blur border border-slate-800/80 p-3 rounded-lg shadow-xl hidden sm:block">
+                                            <div class="text-slate-500 text-[10px] font-mono mb-1">BOND_VOLATILITY (MOVE)</div>
+                                            <div class="text-white text-xl font-display font-bold flex items-center gap-2">
+                                                <i class="ph-bold ph-trend-up text-ticker-green"></i>
+                                                <span id="terminal-val-2">114.8</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Moving Crosshair coordinates -->
+                                    <div class="text-[10px] font-mono text-slate-600 text-right">
+                                        X: <span id="crosshair-x">452.1</span> <br>
+                                        Y: <span id="crosshair-y">0.984</span>
+                                    </div>
+                                </div>
+
+                                <!-- Upgraded Animated Chart -->
+                                <div class="relative flex-grow w-full mt-4">
+                                    <svg class="w-full h-full drop-shadow-[0_0_20px_rgba(0,230,118,0.3)]" viewBox="0 0 1000 200" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="chartGrad" x1="0" x2="0" y1="0" y2="1">
+                                                <stop offset="0%" stop-color="rgba(0,230,118,0.5)"/>
+                                                <stop offset="100%" stop-color="rgba(0,230,118,0.00)"/>
+                                            </linearGradient>
+                                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                                <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                                                <feMerge>
+                                                    <feMergeNode in="coloredBlur"/>
+                                                    <feMergeNode in="SourceGraphic"/>
+                                                </feMerge>
+                                            </filter>
+                                            <!-- Grid pattern for chart -->
+                                            <pattern id="chartGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                                                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        
+                                        <rect width="100%" height="100%" fill="url(#chartGrid)" />
+                                        
+                                        <!-- Baseline -->
+                                        <line x1="0" y1="180" x2="1000" y2="180" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+                                        
+                                        <!-- Chart Area Fill -->
+                                        <path class="chart-fill" d="M0,180 L50,150 L150,165 L250,90 L350,110 L450,40 L550,80 L650,20 L750,60 L850,10 L950,40 L1000,0 L1000,180 L0,180 Z" fill="url(#chartGrad)"></path>
+                                        
+                                        <!-- Animated Line -->
+                                        <path class="chart-path" d="M0,180 L50,150 L150,165 L250,90 L350,110 L450,40 L550,80 L650,20 L750,60 L850,10 L950,40 L1000,0" fill="none" stroke="#00E676" stroke-width="3" filter="url(#glow)"></path>
+                                        
+                                        <!-- Nodes -->
+                                        <circle cx="250" cy="90" r="4" fill="#020617" stroke="#00E676" stroke-width="2" class="chart-fill"></circle>
+                                        <circle cx="450" cy="40" r="5" fill="#020617" stroke="#00E676" stroke-width="2" class="chart-fill animate-ping" style="animation-duration: 2s;"></circle>
+                                        <circle cx="450" cy="40" r="4" fill="#00E676" class="chart-fill"></circle>
+                                        <circle cx="650" cy="20" r="4" fill="#020617" stroke="#00E676" stroke-width="2" class="chart-fill"></circle>
+                                        <circle cx="850" cy="10" r="6" fill="#020617" stroke="#00E676" stroke-width="2" class="chart-fill animate-pulse"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right Panel: Radar/Heatmap -->
+                            <div class="hidden md:block col-span-1 border-l border-slate-800/80 p-4 bg-slate-950/40 relative z-10">
+                                <div class="text-[10px] text-slate-500 font-mono mb-6 border-b border-slate-800 pb-2">> CONTAGION_RADAR</div>
+                                
+                                <!-- CSS Radar -->
+                                <div class="relative w-full aspect-square rounded-full border border-ticker-green/20 bg-ticker-green/5 overflow-hidden flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(0,230,118,0.1)] inset-shadow">
+                                    <div class="absolute w-full h-full border border-ticker-green/10 rounded-full scale-75"></div>
+                                    <div class="absolute w-full h-full border border-ticker-green/10 rounded-full scale-50"></div>
+                                    <div class="absolute w-[1px] h-full bg-ticker-green/20"></div>
+                                    <div class="absolute h-[1px] w-full bg-ticker-green/20"></div>
+                                    
+                                    <!-- Sweeping line -->
+                                    <div class="absolute top-1/2 left-1/2 w-1/2 h-1/2 origin-top-left animate-radar bg-gradient-to-br from-ticker-green/40 to-transparent"></div>
+                                    
+                                    <!-- Blips -->
+                                    <div class="absolute top-1/4 left-1/3 w-2 h-2 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
+                                    <div class="absolute bottom-1/3 right-1/4 w-1.5 h-1.5 bg-yellow-500 rounded-full animate-ping" style="animation-duration: 3s;"></div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center text-[10px] font-mono">
+                                        <span class="text-slate-400">CRE_DEBT</span>
+                                        <span class="text-red-500">CRITICAL</span>
+                                    </div>
+                                    <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-red-500 w-[85%]"></div>
+                                    </div>
+                                    <div class="flex justify-between items-center text-[10px] font-mono pt-2">
+                                        <span class="text-slate-400">TECH_VALS</span>
+                                        <span class="text-yellow-500">WARNING</span>
+                                    </div>
+                                    <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-yellow-500 w-[65%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Data Ticker -->
+                        <div class="border-t border-slate-800/80 bg-slate-950/80 py-2 overflow-hidden relative z-20">
+                            <div class="flex gap-12 font-mono text-xs whitespace-nowrap opacity-80 animate-marquee w-fit pl-12">
+                                <span class="text-slate-400">FED_FUNDS <span class="text-red-400">5.25%</span></span>
+                                <span class="text-slate-400">DXY <span class="text-ticker-green">104.2</span></span>
+                                <span class="text-slate-400">US10Y <span class="text-red-400">4.18%</span></span>
+                                <span class="text-slate-400">BTC_DOM <span class="text-ticker-green">53.4%</span></span>
+                                <span class="text-slate-400">M2_SUPPLY <span class="text-red-400">-1.2%</span></span>
+                                <span class="text-slate-400">GOLD <span class="text-ticker-green">$2,054</span></span>
+                                <!-- Duplicated for seamless loop -->
+                                <span class="text-slate-400">FED_FUNDS <span class="text-red-400">5.25%</span></span>
+                                <span class="text-slate-400">DXY <span class="text-ticker-green">104.2</span></span>
+                                <span class="text-slate-400">US10Y <span class="text-red-400">4.18%</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interviews" class="py-24 relative border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                    <div>
+                        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Signal in the Noise.</h2>
+                        <p class="text-slate-400 max-w-xl text-lg">Curated conversations mapping the reality of global markets, avoiding the retail trap.</p>
+                    </div>
+                    <a href="https://www.youtube.com/@officialrisktakers" target="_blank" class="mt-6 md:mt-0 inline-flex items-center gap-2 text-ticker-green hover:text-white transition-colors group font-medium">
+                        View all on YouTube 
+                        <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    
+                    <!-- Video Card 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+                        <div class="relative aspect-video overflow-hidden">
+                            <!-- Placeholder simulating a dark, dramatic thumbnail -->
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-950 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800" alt="Ed Dowd" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60">
+                            <div class="absolute inset-0 flex items-center justify-center z-20">
+                                <div class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:bg-ticker-green/90 group-hover:border-ticker-green transition-all duration-300">
+                                    <i class="ph-fill ph-play text-white text-xl group-hover:text-black translate-x-0.5"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-3 right-3 z-20 bg-black/80 px-2 py-1 rounded text-xs text-white font-mono">1:02:07</div>
+                        </div>
+                        <div class="p-6 relative z-20">
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-xs font-semibold tracking-wider text-ticker-green uppercase">AI Bubble</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 leading-snug group-hover:text-ticker-green transition-colors">Ed Dowd | They’re Faking The AI Numbers</h3>
+                            <p class="text-sm text-slate-400 line-clamp-2">Former BlackRock portfolio manager reveals why the current AI metrics don't align with macroeconomic reality.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 2 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-950 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1621504450181-5d356f61d307?auto=format&fit=crop&q=80&w=800" alt="James Lavish" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60">
+                            <div class="absolute inset-0 flex items-center justify-center z-20">
+                                <div class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:bg-ticker-green/90 group-hover:border-ticker-green transition-all duration-300">
+                                    <i class="ph-fill ph-play text-white text-xl group-hover:text-black translate-x-0.5"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-3 right-3 z-20 bg-black/80 px-2 py-1 rounded text-xs text-white font-mono">1:11:42</div>
+                        </div>
+                        <div class="p-6 relative z-20">
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-xs font-semibold tracking-wider text-orange-400 uppercase">Bitcoin / Macro</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 leading-snug group-hover:text-ticker-green transition-colors">James Lavish - Bitcoin Will Grow 30% a Year For a Decade</h3>
+                            <p class="text-sm text-slate-400 line-clamp-2">Breaking down the debt spiral and why hard assets are mathematically programmed to absorb global liquidity.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer lg:block hidden">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-950 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" alt="Melody Wright" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60">
+                            <div class="absolute inset-0 flex items-center justify-center z-20">
+                                <div class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:bg-ticker-green/90 group-hover:border-ticker-green transition-all duration-300">
+                                    <i class="ph-fill ph-play text-white text-xl group-hover:text-black translate-x-0.5"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-3 right-3 z-20 bg-black/80 px-2 py-1 rounded text-xs text-white font-mono">1:02:04</div>
+                        </div>
+                        <div class="p-6 relative z-20">
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-xs font-semibold tracking-wider text-red-400 uppercase">Real Estate</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 leading-snug group-hover:text-ticker-green transition-colors">Melody Wright | People Are Begging Family To Pay Mortgages</h3>
+                            <p class="text-sm text-slate-400 line-clamp-2">An on-the-ground look at the emerging housing crisis and shadow inventory banks are trying to hide.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="intelligence" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-slate-900/40 z-0"></div>
+            <!-- Diagonal slash decorative background -->
+            <div class="absolute top-0 right-0 -mr-40 -mt-40 w-96 h-96 bg-ticker-green/10 rounded-full blur-[100px] z-0"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="glass-card border border-slate-700/50 rounded-3xl p-8 md:p-12 lg:p-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        
+                        <div class="reveal">
+                            <div class="inline-flex items-center gap-2 text-ticker-green font-semibold tracking-wider uppercase text-sm mb-4">
+                                <i class="ph-fill ph-lightning"></i> The Risk Takers Insider
+                            </div>
+                            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">Institutional Grade Intelligence. <br> Delivered Weekly.</h2>
+                            <p class="text-lg text-slate-400 mb-8">
+                                We dissect hours of professional-grade market analysis into actionable 5-minute briefs. Join the inner circle to get ahead of retail sentiment.
+                            </p>
+
+                            <ul class="space-y-4 mb-10">
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-slate-800 p-1 rounded-full text-ticker-green">
+                                        <i class="ph-bold ph-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Exclusive Pre-Market Analysis</h4>
+                                        <p class="text-sm text-slate-400">Actionable macro setups before they hit mainstream feeds.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-slate-800 p-1 rounded-full text-ticker-green">
+                                        <i class="ph-bold ph-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Early Warning Risk Reports</h4>
+                                        <p class="text-sm text-slate-400">Monitor credit crisis indicators, AI bubbles, and liquidity drains.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-slate-800 p-1 rounded-full text-ticker-green">
+                                        <i class="ph-bold ph-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Direct Expert Takeaways</h4>
+                                        <p class="text-sm text-slate-400">Distilled trade logic directly from our institutional guests.</p>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <form class="flex flex-col sm:flex-row gap-3 w-full">
+                                <input type="email" required placeholder="Enter email to join the waitlist" class="email-input flex-grow px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-lg focus:outline-none text-white placeholder-slate-500">
+                                <button type="submit" class="whitespace-nowrap px-6 py-3 rounded-lg bg-white text-slate-950 font-bold hover:bg-slate-200 transition-colors">
+                                    Subscribe Free
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Stylized Data visual/Mockup -->
+                        <div class="relative lg:h-full flex items-center justify-center reveal reveal-delay">
+                            <div class="w-full max-w-md glass-card rounded-2xl p-6 relative border-t-2 border-t-ticker-green">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="text-sm font-mono text-slate-400">LATEST_REPORT.pdf</div>
+                                    <div class="text-ticker-green"><i class="ph-fill ph-chart-line-up text-xl"></i></div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2">Liquidity Drain Alert</h3>
+                                <div class="w-full h-2 bg-slate-800 rounded-full mb-6">
+                                    <div class="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="h-4 bg-slate-800/50 rounded w-full"></div>
+                                    <div class="h-4 bg-slate-800/50 rounded w-5/6"></div>
+                                    <div class="h-4 bg-slate-800/50 rounded w-4/6"></div>
+                                </div>
+                                <div class="mt-8 pt-6 border-t border-slate-800 flex justify-between items-center text-sm">
+                                    <span class="text-slate-400"><i class="ph-fill ph-lock-key mr-1"></i> Subscriber Only</span>
+                                    <span class="text-ticker-green font-medium">Unlock Full Report</span>
+                                </div>
+                            </div>
+                            <!-- Floating element behind -->
+                            <div class="absolute -top-6 -right-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="guests" class="py-24 relative border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-6 text-center reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Learn from the Market Makers.</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto mb-16">We bypass the pundits and go directly to the source. Hear from the fund managers, contrarian analysts, and institutional veterans navigating the storm.</p>
+                
+                <!-- Guest Grid (Stylized names/roles to build authority) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Gareth Soloway</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Chief Market Strategist</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Larry McDonald</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">NYT Bestselling Author</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Peter Schiff</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Chief Global Strategist</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Ed Dowd</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Ex-BlackRock Portfolio Mgr</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Nomi Prins</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Wall Street Insider</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Jeff Booth</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Tech Entrepreneur</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 mb-4 flex items-center justify-center border border-slate-700 group-hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-user text-2xl text-slate-500 group-hover:text-ticker-green"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-1">Rick Rule</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wide">Resource Investor</p>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center group hover:bg-slate-800/50 cursor-pointer">
+                        <div class="w-16 h-16 rounded-full bg-slate-900 mb-4 flex items-center justify-center">
+                            <i class="ph ph-plus text-2xl text-slate-500 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h4 class="text-slate-300 font-medium text-sm">View All 50+ Guests</h4>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="sentiment" class="py-24 relative overflow-hidden bg-slate-950/50 border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-6 text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 text-ticker-green font-semibold tracking-wider uppercase text-sm mb-4">
+                    <i class="ph-fill ph-chat-centered-text"></i> The Consensus
+                </div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-white">What the Inner Circle is Saying.</h2>
+            </div>
+
+            <!-- Infinite Scroll Marquee -->
+            <div class="relative w-full overflow-hidden flex items-center" style="mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+                <div class="marquee-container animate-marquee hover:[animation-play-state:paused] gap-6 px-3">
+                    
+                    <!-- Review Cards (Duplicated to create seamless loop) -->
+                    <div class="w-[350px] flex-shrink-0 glass-card p-6 rounded-2xl">
+                        <div class="flex gap-1 text-ticker-green mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">"The only newsletter I read before the market opens. They called the liquidity drain three weeks before my prime broker mentioned it."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 font-bold">M</div>
+                            <div>
+                                <h5 class="text-white text-sm font-bold">Marcus T.</h5>
+                                <p class="text-xs text-slate-500">Prop Desk Trader</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-[350px] flex-shrink-0 glass-card p-6 rounded-2xl">
+                        <div class="flex gap-1 text-ticker-green mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">"Finally, signal instead of noise. The interviews go deeper than typical financial media. Ed Dowd's piece completely changed my Q3 allocation."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 font-bold">S</div>
+                            <div>
+                                <h5 class="text-white text-sm font-bold">Sarah K.</h5>
+                                <p class="text-xs text-slate-500">Family Office Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[350px] flex-shrink-0 glass-card p-6 rounded-2xl">
+                        <div class="flex gap-1 text-ticker-green mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">"The systemic risk dashboard in the Pro tier is worth 10x the monthly fee. Unbelievably clear macro data aggregation."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 font-bold">J</div>
+                            <div>
+                                <h5 class="text-white text-sm font-bold">James R.</h5>
+                                <p class="text-xs text-slate-500">Independent Investor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[350px] flex-shrink-0 glass-card p-6 rounded-2xl">
+                        <div class="flex gap-1 text-ticker-green mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">"The only newsletter I read before the market opens. They called the liquidity drain three weeks before my prime broker mentioned it."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 font-bold">M</div>
+                            <div>
+                                <h5 class="text-white text-sm font-bold">Marcus T.</h5>
+                                <p class="text-xs text-slate-500">Prop Desk Trader</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-[350px] flex-shrink-0 glass-card p-6 rounded-2xl">
+                        <div class="flex gap-1 text-ticker-green mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                        <p class="text-slate-300 text-sm mb-6 leading-relaxed">"Finally, signal instead of noise. The interviews go deeper than typical financial media. Ed Dowd's piece completely changed my Q3 allocation."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 font-bold">S</div>
+                            <div>
+                                <h5 class="text-white text-sm font-bold">Sarah K.</h5>
+                                <p class="text-xs text-slate-500">Family Office Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="premium" class="py-24 relative overflow-hidden bg-slate-950">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-ticker-green/5 to-transparent"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10 reveal">
+                <div class="text-center mb-16">
+                    <div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-ticker-green/10 text-ticker-green border border-ticker-green/20 text-sm font-semibold tracking-wide uppercase mb-4">
+                        <i class="ph-fill ph-crown"></i> The Inner Circle
+                    </div>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold text-white mb-6">Trade Alongside the Smart Money.</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-lg">Beyond the free interviews, we offer a private mastermind for active traders and sophisticated investors looking for real-time edge.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="animated-gradient-border p-1 rounded-2xl transform hover:scale-[1.01] transition-transform duration-300 shadow-2xl shadow-ticker-green/10">
+                        <div class="bg-slate-900 rounded-xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center">
+                            
+                            <div class="flex-1">
+                                <h3 class="text-3xl font-bold text-white mb-2">Risk Takers <span class="text-transparent bg-clip-text bg-gradient-to-r from-ticker-green to-emerald-400">Pro</span></h3>
+                                <p class="text-slate-400 mb-6">Complete access to our proprietary institutional data feeds and private community.</p>
+                                
+                                <ul class="space-y-4 mb-8">
+                                    <li class="flex items-center gap-3 text-slate-300">
+                                        <i class="ph-fill ph-check-circle text-ticker-green text-xl"></i> 
+                                        Daily Pre-Market Technical Analysis
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-300">
+                                        <i class="ph-fill ph-check-circle text-ticker-green text-xl"></i> 
+                                        Live Trade Alerts (Crypto & Macro)
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-300">
+                                        <i class="ph-fill ph-check-circle text-ticker-green text-xl"></i> 
+                                        Private Q&A Sessions with Select Guests
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-300">
+                                        <i class="ph-fill ph-check-circle text-ticker-green text-xl"></i> 
+                                        Proprietary Systemic Risk Dashboard Access
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="w-full md:w-auto bg-slate-950/50 rounded-xl p-8 border border-slate-800 text-center">
+                                <div class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Memberships Open</div>
+                                <div class="text-5xl font-bold text-white mb-2 flex items-baseline justify-center">
+                                    <span class="text-2xl text-slate-500 mr-1">$</span>99<span class="text-lg text-slate-500 font-normal ml-1">/mo</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mb-6">Cancel anytime.</p>
+                                <button class="w-full py-4 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-bold transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                                    Apply For Access
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-32 relative border-t border-slate-800/50">
+            <!-- Glow background for FAQ -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-900/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Questions & Answers</h2>
+                    <p class="text-slate-400 text-lg">Everything you need to know about the Risk Takers platform.</p>
+                </div>
+
+                <div class="space-y-4 reveal delay-100">
+                    <div class="faq-item glass-card rounded-2xl cursor-pointer">
+                        <div class="px-8 py-6 flex justify-between items-center gap-4">
+                            <h4 class="text-white font-medium text-lg">Who is the Risk Takers community for?</h4>
+                            <div class="w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center flex-shrink-0">
+                                <i class="faq-icon ph ph-plus text-slate-400 text-xl transition-transform duration-400"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="px-8 pb-6 text-slate-400 text-sm leading-relaxed">
+                                Our platform is designed for serious retail investors, day traders, and macro enthusiasts who want to move past mainstream media narratives. If you want to understand the actual mechanics driving liquidity and asset prices, you belong here.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card rounded-2xl cursor-pointer">
+                        <div class="px-8 py-6 flex justify-between items-center gap-4">
+                            <h4 class="text-white font-medium text-lg">Is the weekly newsletter actually free?</h4>
+                            <div class="w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center flex-shrink-0">
+                                <i class="faq-icon ph ph-plus text-slate-400 text-xl transition-transform duration-400"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="px-8 pb-6 text-slate-400 text-sm leading-relaxed">
+                                Yes. The standard Weekly Market Briefing is 100% free and will always remain free. It distills the biggest takeaways from our interviews into a 5-minute read. Our Pro tier is for those who want real-time alerts and deeper proprietary data.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card rounded-2xl cursor-pointer">
+                        <div class="px-8 py-6 flex justify-between items-center gap-4">
+                            <h4 class="text-white font-medium text-lg">Do you provide specific financial advice?</h4>
+                            <div class="w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center flex-shrink-0">
+                                <i class="faq-icon ph ph-plus text-slate-400 text-xl transition-transform duration-400"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="px-8 pb-6 text-slate-400 text-sm leading-relaxed">
+                                No. Risk Takers is strictly an educational media company. While our guests and Pro tier share specific trades and setups they are taking, none of the content should be construed as personalized financial advice. Always do your own research.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item glass-card rounded-2xl cursor-pointer">
+                        <div class="px-8 py-6 flex justify-between items-center gap-4">
+                            <h4 class="text-white font-medium text-lg">How often do new interviews drop?</h4>
+                            <div class="w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center flex-shrink-0">
+                                <i class="faq-icon ph ph-plus text-slate-400 text-xl transition-transform duration-400"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="px-8 pb-6 text-slate-400 text-sm leading-relaxed">
+                                We publish long-form interviews twice a week on our YouTube channel. The newsletter is dispatched every Sunday evening to prepare you for the trading week ahead.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-32 relative bg-slate-950">
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20"></div>
+            
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+                <i class="ph-fill ph-quotes text-4xl text-ticker-green/50 mb-6 inline-block"></i>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
+                    Financial literacy isn't a luxury in a volatile world. <span class="text-slate-500">It's survival.</span>
+                </h2>
+                <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                    Risk Takers was built to bridge the gap between institutional intelligence and the retail investor. We don't do hype. We don't do 'get rich quick' schemes. We focus on contrarian thought leadership, identifying systemic risks, and tracking the smart money before the narrative shifts.
+                </p>
+                <p class="text-lg text-slate-400 uppercase tracking-widest font-semibold text-ticker-green">
+                    For serious participants only.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 pt-16 pb-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-6 h-6 rounded bg-gradient-to-br from-ticker-green to-emerald-600 flex items-center justify-center">
+                            <i class="ph-bold ph-trend-down text-slate-950 text-xs"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">Risk<span class="text-slate-400">Takers</span></span>
+                    </div>
+                    <p class="text-slate-400 mb-6 max-w-sm">
+                        In-depth conversations about the things that actually matter for building and preserving long-term wealth.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-youtube-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-twitter-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-ticker-green transition-colors">
+                            <i class="ph-fill ph-spotify-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#interviews" class="text-slate-400 hover:text-ticker-green transition-colors">Latest Interviews</a></li>
+                        <li><a href="#intelligence" class="text-slate-400 hover:text-ticker-green transition-colors">Newsletter</a></li>
+                        <li><a href="#guests" class="text-slate-400 hover:text-ticker-green transition-colors">Our Guests</a></li>
+                        <li><a href="#premium" class="text-slate-400 hover:text-ticker-green transition-colors">Premium Access</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-ticker-green transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Risk Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">© 2026 Risk Takers. All rights reserved.</p>
+                <p class="text-xs text-slate-600 max-w-xl text-center md:text-right">
+                    Disclaimer: Content provided is for educational purposes only and does not constitute financial advice. Trading and investing involve significant risk of loss. Always conduct your own research.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Navbar background change on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'shadow-black/20');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'shadow-black/20');
+                }
+            });
+
+            // Mouse Glow effect for glass cards
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // Form submission handling
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button');
+                    const originalText = btn.innerText;
+                    
+                    btn.innerText = 'Subscribing...';
+                    btn.classList.add('opacity-80');
+                    
+                    setTimeout(() => {
+                        btn.innerText = 'Subscribed!';
+                        btn.classList.replace('bg-ticker-green', 'bg-emerald-500');
+                        if (btn.classList.contains('text-slate-950')) {
+                            btn.classList.replace('text-slate-950', 'text-white');
+                        }
+                        form.reset();
+                        
+                        setTimeout(() => {
+                            btn.innerText = originalText;
+                            btn.classList.replace('bg-emerald-500', 'bg-ticker-green');
+                            if (btn.classList.contains('text-white')) {
+                                btn.classList.replace('text-white', 'text-slate-950');
+                            }
+                            btn.classList.remove('opacity-80');
+                        }, 3000);
+                    }, 1000);
+                });
+            });
+
+            // Advanced Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+            
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Stagger children if they exist
+                        const children = entry.target.querySelectorAll('.stagger-child');
+                        children.forEach((child, index) => {
+                            setTimeout(() => {
+                                child.classList.add('active');
+                            }, index * 100);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+
+            // FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(otherItem => otherItem.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            // Terminal Complex Simulation
+            const val1 = document.getElementById('terminal-val-1');
+            const val2 = document.getElementById('terminal-val-2');
+            const crossX = document.getElementById('crosshair-x');
+            const crossY = document.getElementById('crosshair-y');
+            const logContainer = document.getElementById('terminal-logs');
+            
+            const logMessages = [
+                "FETCHING NODE_DATA...", "DECRYPTING M2_SUPPLY_CHAIN...",
+                "WARNING: LIQUIDITY DRAIN DETECTED", "CALCULATING SPREAD_DELTA...",
+                "SYNCING WITH FED_API...", "BOND_YIELD_INVERSION: TRUE",
+                "UPDATING CONTAGION_MATRIX...", "CRE_EXPOSURE > TOLERANCE"
+            ];
+
+            if (val1 && val2 && logContainer) {
+                // Number fluctuations
+                setInterval(() => {
+                    let currentVal1 = parseFloat(val1.innerText);
+                    val1.innerText = (currentVal1 + (Math.random() - 0.5) * 0.1).toFixed(1);
+
+                    let currentVal2 = parseFloat(val2.innerText);
+                    val2.innerText = (currentVal2 + (Math.random() - 0.5) * 0.5).toFixed(1);
+
+                    if (crossX) crossX.innerText = (400 + Math.random() * 100).toFixed(1);
+                    if (crossY) crossY.innerText = (0.9 + Math.random() * 0.2).toFixed(3);
+                }, 1500);
+
+                // Scrolling Terminal Logs
+                setInterval(() => {
+                    const p = document.createElement('p');
+                    const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric", second: "numeric" });
+                    const msg = logMessages[Math.floor(Math.random() * logMessages.length)];
+                    
+                    p.innerHTML = `<span class="text-slate-600">[${time}]</span> <span class="${msg.includes('WARNING') || msg.includes('CRITICAL') ? 'text-red-400' : 'text-slate-300'}">${msg}</span>`;
+                    
+                    logContainer.prepend(p);
+                    
+                    if (logContainer.children.length > 8) {
+                        logContainer.removeChild(logContainer.lastChild);
+                    }
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
